@@ -118,7 +118,23 @@ When deploying to a serverless host (such as Vercel) where a persistent local di
 
 ---
 
-## Deployment Instructions (Production)
+### Hostinger Node.js Web App Hosting (From GitHub)
+1. In Hostinger **hPanel** → **Websites** → **Create / Add Website** → choose **Node.js Web App** (available on Hostinger Business/Cloud plans with Node.js support, or use Hostinger VPS).
+2. Connect your GitHub account and select `irish-mickeyy/irish-digital` (`main` branch).
+3. Configure build & runtime settings:
+   - **Root Directory**: `./`
+   - **Node.js Version**: `22` (matches `.nvmrc` and `engines.node >=22.5.0`, required for built-in `node:sqlite`)
+   - **Build Command**: `npm run build`
+   - **Start Command**: `npm run start`
+4. Add environment variables in Hostinger hPanel:
+   - `NODE_ENV=production`
+   - `NEXT_PUBLIC_SITE_URL=https://your-domain.com`
+   - `ADMIN_SESSION_SECRET=<random-32+-char-secret>`
+   - `ADMIN_BOOTSTRAP_EMAIL=<your-admin-email>`
+   - `ADMIN_BOOTSTRAP_PASSWORD=<your-strong-password>`
+5. Deploy, then sign in at `https://your-domain.com/admin/login` to update placeholder contact details and WhatsApp number.
+
+### Other Deployment Instructions (Production)
 
 1. Provision persistent storage (or wire `supabase/schema.sql` to Supabase PostgreSQL).
 2. Set `NEXT_PUBLIC_SITE_URL=https://your-domain.com`, `NODE_ENV=production`, and a strong `ADMIN_SESSION_SECRET`.
