@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --irish-blue: #155eef;
+  --irish-navy: #0b1b3a;
+  --irish-cyan: #00c6e8;
+  --irish-white: #ffffff;
+  --irish-bg-light: #f5f8ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--irish-white);
+  color: var(--irish-navy);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #155eef;
+  outline-offset: 2px;
+}
